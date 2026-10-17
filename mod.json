@@ -1,0 +1,11 @@
+{
+  "id": "doodesch.profiler",
+  "name": "MT2 Profiler",
+  "description": "Capture bounded frame wall and thread CPU intervals, inspect costs and export comparable reports.",
+  "version": "0.1.0",
+  "api_version": "1.0.0",
+  "type": "native",
+  "entry": "MT2Profiler.dll",
+  "capabilities": ["ui"],
+  "multiplayer": "local"
+}

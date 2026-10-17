@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">MT2 Profiler - See where the time goes</title>
+  <desc id="desc">Performance captures, measured sections and comparable reports for MMORPG Tycoon 2.</desc>
+  <rect width="1280" height="720" fill="#0b1723"/>
+  <path d="M824 0h456v720H684z" fill="#102b38"/>
+  <path d="M824 0 684 720" stroke="#276273" stroke-width="2"/>
+  <g stroke="#214654" stroke-width="1" opacity=".65">
+    <path d="m820 56 460 255M796 176l484 268M772 296l508 282M748 416l532 295M724 536l332 184M860 0l420 234M992 0l288 160M1124 0l156 87"/>
+    <path d="M1280 84 724 393M1280 204 700 526M1280 324 676 659M1280 444 780 720M1280 564 996 720M1280 684l-65 36"/>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="76" y="104" fill="#b7cbd8" font-size="24">A MOD FOR MMORPG TYCOON 2</text>
+    <text x="70" y="262" fill="#f2f7fb" font-size="126" font-weight="800">MT2</text>
+    <text x="76" y="345" fill="#64e4d5" font-size="72" font-weight="700">PROFILER</text>
+    <path d="M78 392h76" stroke="#ffca67" stroke-width="5"/>
+    <text x="76" y="456" fill="#f2f7fb" font-size="38" font-weight="600">See where the time goes.</text>
+    <text x="76" y="510" fill="#b7cbd8" font-size="24">Capture in game. Inspect measured costs.</text>
+    <text x="76" y="547" fill="#b7cbd8" font-size="24">Export reports. Compare changes.</text>
+    <text x="76" y="659" fill="#b7cbd8" font-size="20">Powered by MT2 Mod Framework</text>
+    <text x="1014" y="659" fill="#b7cbd8" font-size="20">Windows x64</text>
+  </g>
+  <g transform="translate(831 190) scale(2.7)">
+    <path fill="#11758c" d="m10 76 54 30 54-30v16l-54 30-54-30z"/><path fill="#075267" d="m64 106 54-30v16l-54 30z"/><path fill="#64e4d5" d="m10 76 54-30 54 30-54 30z"/><path fill="#b7fff0" d="m10 76 54-30 8 5-54 30z"/>
+    <g fill="#ffca67"><path d="m27 57 11-6 11 6-11 6z"/><path d="m51 26 11-6 11 6-11 6z"/><path d="m75 46 11-6 11 6-11 6z"/></g>
+    <g fill="#d68b29"><path d="m27 57 11 6v19l-11-6z"/><path d="m51 26 11 6v48l-11-6z"/><path d="m75 46 11 6v31l-11-6z"/></g>
+    <g fill="#f3ad43"><path d="m38 63 11-6v19l-11 6z"/><path d="m62 32 11-6v48l-11 6z"/><path d="m86 52 11-6v31l-11 6z"/></g>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+name: Build and verify Profiler
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: profiler
+      - uses: actions/checkout@v4
+        with:
+          repository: DooDesch-Mods/MMORPGTycoon2-ModFramework
+          ref: v0.1.5
+          path: framework
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Configure against the matching Framework SDK
+        run: cmake -S profiler -B profiler/build -A x64 -DMT2FW_SOURCE="${{ github.workspace }}/framework" -DMT2FW_NATIVE_SERVICE_DIR="${{ github.workspace }}/framework/adapters/mt2/sdk"
+      - name: Build
+        run: cmake --build profiler/build --config Release --parallel
+      - name: Verify recorder and raw event feed
+        run: ctest --test-dir profiler/build -C Release --output-on-failure
+      - name: Verify report conversion and comparison
+        working-directory: profiler
+        run: python -m unittest discover -s tests -p "test_*.py"
+      - name: Package native mod
+        working-directory: profiler
+        run: python tools/package_mod.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MT2Profiler-windows-x64-${{ github.sha }}
+          path: |
+            profiler/dist/*.zip
+            profiler/artifacts/package.json
+          if-no-files-found: error

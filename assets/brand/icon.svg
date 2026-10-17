@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">MT2 Profiler</title>
+  <desc id="desc">Three amber measurement bars stand on a cyan world tile.</desc>
+  <path fill="#11758c" d="m10 76 54 30 54-30v16l-54 30-54-30z"/>
+  <path fill="#075267" d="m64 106 54-30v16l-54 30z"/>
+  <path fill="#64e4d5" d="m10 76 54-30 54 30-54 30z"/>
+  <path fill="#b7fff0" d="m10 76 54-30 8 5-54 30z"/>
+  <g fill="#ffca67"><path d="m27 57 11-6 11 6-11 6z"/><path d="m51 26 11-6 11 6-11 6z"/><path d="m75 46 11-6 11 6-11 6z"/></g>
+  <g fill="#d68b29"><path d="m27 57 11 6v19l-11-6z"/><path d="m51 26 11 6v48l-11-6z"/><path d="m75 46 11 6v31l-11-6z"/></g>
+  <g fill="#f3ad43"><path d="m38 63 11-6v19l-11 6z"/><path d="m62 32 11-6v48l-11 6z"/><path d="m86 52 11-6v31l-11 6z"/></g>
+</svg>
