@@ -53,7 +53,7 @@ int main(){try{
         need(near(mod(r,"a.mod")["worst_frame_ms"],60),"worst frame of a mod");
         need(run.meter.automatic()&&near(r["mods_ms"],110.0/102),"the Profiler is not part of the mod sum");
         const auto text=markdown(r);
-        need(text.find("a.mod, update, main.lua:3 60.0 ms")!=std::string::npos&&text.find("not measured mod code")!=std::string::npos,"report names both stutters");
+        need(text.find("a.mod, update, main.lua:3 60.0 ms")!=std::string::npos&&text.find("not caused by measured mod code")!=std::string::npos,"report names both stutters");
     }
     {Run run;for(int i=0;i<200;++i)run.close(16*one_ms);const auto before=run.stats.snapshot(run.meter.names())["stutter_count"].get<int>();
         for(int i=0;i<200;++i)run.close(50*one_ms);const auto after=run.stats.snapshot(run.meter.names())["stutter_count"].get<int>();

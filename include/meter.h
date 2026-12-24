@@ -179,7 +179,7 @@ inline std::string markdown(const Json& r){
     if(r.at("stutters").empty())return out+"None.\n";
     out+="| At | Frame ms | Usual ms | Cause |\n|---:|---:|---:|---|\n";
     for(const auto& s:r.at("stutters"))out+="| "+number(s.at("at_seconds"),1)+" s | "+number(s.at("frame_ms"),1)+" | "+number(s.at("usual_ms"),1)+" | "+
-        (s.at("mod").is_null()?std::string("not measured mod code"):s.at("mod").get<std::string>()+", "+readable(s.at("section"))+" "+number(s.at("section_ms"),1)+" ms")+" |\n";
+        (s.at("mod").is_null()?std::string("not caused by measured mod code"):s.at("mod").get<std::string>()+", "+readable(s.at("section"))+" "+number(s.at("section_ms"),1)+" ms")+" |\n";
     return out;
 }
 }
