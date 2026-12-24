@@ -1,1 +1,1 @@
-Shows what every mod costs per frame in MMORPG Tycoon 2, your real frame rate and what caused a stutter. Requires MT2 Mod Framework 0.7.0 or later.
+Shows what every mod costs per frame, your real frame rate and what caused a stutter. Needs MT2 Mod Framework 0.7.0.
