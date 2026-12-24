@@ -1,0 +1,1 @@
+Record performance captures in MMORPG Tycoon 2, inspect measured section costs, and export reports to investigate slow updates and compare changes.
