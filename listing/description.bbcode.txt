@@ -1,4 +1,5 @@
-[size=5][b]MT2 Profiler[/b][/size]
+[size=6][b]MT2 Profiler[/b][/size]
+Your game stutters and you do not know which mod it is? This mod lists all your mods with the time they take per frame, while you play.
 
 🛟 [b]Need help or found a bug?[/b] Get support at [url=https://support.doodesch.de/profiler]support.doodesch.de/profiler[/url].
 
@@ -6,11 +7,9 @@
 
 [img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Profiler/main/assets/brand/banner.png[/img]
 
-Your game stutters and you do not know which mod it is? [b]MT2 Profiler[/b] lists all your mods with the time they take per frame, while you play.
-
 [img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Profiler/main/assets/screenshots/live.png[/img]
 
-[size=4][b]Features[/b][/size]
+[size=5][b]What it does[/b][/size]
 [list]
 [*]Every mod with its cost per frame, rated as fine, noticeable or heavy.
 [*]Your real frame rate, including the slowest 1 percent of frames.
@@ -19,20 +18,21 @@ Your game stutters and you do not know which mod it is? [b]MT2 Profiler[/b] list
 [*]A readable report you can send to a mod author.
 [/list]
 
-[size=4][b]Requirements[/b][/size]
+[size=5][b]Requirements[/b][/size]
 [list]
-[*][url=https://www.nexusmods.com/mmorpgtycoon2/mods/25]MT2 Mod Framework[/url] 0.7.0 or later
-[*]MMORPG Tycoon 2 on Steam, game build 26719430, Windows x64
+[*]MMORPG Tycoon 2 game build 26719430 on Steam (Windows x64)
+[*][url=https://www.nexusmods.com/mmorpgtycoon2/mods/25]MT2 Mod Framework[/url] 0.7.0 or newer
 [/list]
 
-[size=4][b]Installation[/b][/size]
+[size=5][b]Installation[/b][/size]
 [list=1]
-[*]Install MT2 Mod Framework.
-[*]Install the Profiler ZIP with the [url=https://www.nexusmods.com/site/mods/2465]MMORPG Tycoon 2 Vortex Extension[/url], or copy the [font=Courier New]doodesch.profiler[/font] folder into the [font=Courier New]mods[/font] folder of your Framework profile.
-[*]Restart the game.
+[*]Close the game. Install the [url=https://www.nexusmods.com/site/mods/2465]MMORPG Tycoon 2 Vortex Extension[/url] and the Framework Runtime.
+[*]Install the Profiler through Vortex, enable it and deploy.
+[*]Start the game through Steam and load a world.
 [/list]
+By hand: extract the folder [font=Courier New]doodesch.profiler[/font] into [font=Courier New]mods[/font] in your Framework profile.
 
-[size=4][b]How to use it[/b][/size]
+[size=5][b]How to use[/b][/size]
 [list=1]
 [*]Load a world, open [b]Mods...[/b], select [b]MT2 Profiler[/b] and choose [b]Open[/b].
 [*]Read the sentence at the top. It says whether a mod slows the game down.
@@ -41,20 +41,21 @@ Your game stutters and you do not know which mod it is? [b]MT2 Profiler[/b] list
 [/list]
 Reports stay on your computer, in [font=Courier New]data/doodesch.profiler/reports[/font] of your Framework profile.
 
-[size=4][b]For mod authors[/b][/size]
+[size=5][b]For mod authors[/b][/size]
 Your mod needs no extra code. The list goes down to the line of your Lua callback and to each API call. The [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Profiler#readme]README[/url] explains the numbers, typical causes and how to compare two versions of your mod.
 
-[size=4][b]Good to know[/b][/size]
+[size=5][b]Good to know[/b][/size]
 [list]
 [*]Hooks that a native mod installs on its own do not appear until that mod marks them.
 [*]The Profiler takes some time per frame too, and lists itself.
-[*]Co-op has not been tested.
+[*]Version 0.2.0 has a new report format and cannot compare recordings from 0.1.0.
+[*][b]Not tested in the game yet:[/b] co-op.
 [/list]
 
-[size=4][b]Updating or removing[/b][/size]
-Exit the game first. Remove the mod with Vortex, or delete only its [font=Courier New]doodesch.profiler[/font] folder in [font=Courier New]mods[/font]. Saved reports stay in your profile. Version 0.2.0 has a new report format, so it cannot compare recordings from 0.1.0.
+[size=5][b]Uninstall[/b][/size]
+Close the game, remove the mod in Vortex and deploy. Saved reports stay in your profile.
 
-[size=4][b]Credits and license[/b][/size]
+[size=5][b]Credits[/b][/size]
 By DooDesch. [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Profiler/blob/main/LICENSE.md]Source access and personal changes are allowed; public redistribution requires permission[/url]. MT2 Mod Framework and nlohmann/json retain their MIT licenses. MMORPG Tycoon 2 is by VectorStorm; game artwork retains its respective rights.
 
 [size=2][color=#888888]Thanks to everyone who endorses, reports bugs or shares ideas. Tips toward server costs: [url=https://ko-fi.com/doodesch]ko-fi.com/doodesch[/url][/color][/size]
