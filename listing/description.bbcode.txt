@@ -57,4 +57,4 @@ Exit the game first. Remove the mod with Vortex, or delete only its [font=Courie
 [size=4][b]Credits and license[/b][/size]
 By DooDesch. [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Profiler/blob/main/LICENSE.md]Source access and personal changes are allowed; public redistribution requires permission[/url]. MT2 Mod Framework and nlohmann/json retain their MIT licenses. MMORPG Tycoon 2 is by VectorStorm; game artwork retains its respective rights.
 
-[size=2][color=#888888]To everyone who has endorsed MT2 Profiler: thank you. I make it by myself after hours, and it means a lot to me. Tips toward server costs: [url=https://ko-fi.com/doodesch]ko-fi.com/doodesch[/url][/color][/size]
+[size=2][color=#888888]Thanks to everyone who endorses, reports bugs or shares ideas. Tips toward server costs: [url=https://ko-fi.com/doodesch]ko-fi.com/doodesch[/url][/color][/size]
