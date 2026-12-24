@@ -49,7 +49,7 @@ Your mod needs no extra code. The list goes down to the line of your Lua callbac
 [*]Hooks that a native mod installs on its own do not appear until that mod marks them.
 [*]The Profiler takes some time per frame too, and lists itself.
 [*]Version 0.2.0 has a new report format and cannot compare recordings from 0.1.0.
-[*][b]Not tested in the game yet:[/b] co-op.
+[*]Made for singleplayer worlds. If you use it in co-op, tell me how it goes.
 [/list]
 
 [size=5][b]Uninstall[/b][/size]
