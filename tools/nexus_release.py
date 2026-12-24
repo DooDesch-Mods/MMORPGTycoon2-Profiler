@@ -16,9 +16,11 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 from package_mod import verify_archive
-from release_notes import section, plain, bbcode
+from release_notes import section, plain
 REPOSITORY = 'DooDesch-Mods/MMORPGTycoon2-Profiler'
 API = 'https://api.nexusmods.com/v3'
+# Nexus rejects longer file descriptions (CreateModFileVersionRequest, https://api.nexusmods.com/openapi.yaml).
+DESCRIPTION_LIMIT = 255
 
 
 def targets():
@@ -154,6 +156,17 @@ def outputs(values):
                 stream.write(f'{name}<<{delimiter}\n{value}\n{delimiter}\n')
 
 
+def file_description(notes, version):
+    """Return the lead paragraph of a changelog section; the full section goes to the Nexus changelog."""
+    lead = notes.split('\n\n', 1)[0].strip()
+    if not lead or re.match(r'^(#|[-*]\s)', lead):
+        raise ValueError(f'CHANGELOG {version} must open with a short paragraph; it becomes the Nexus file description')
+    text = ' '.join(plain(lead).split())
+    if len(text) > DESCRIPTION_LIMIT:
+        raise ValueError(f'CHANGELOG {version} lead paragraph has {len(text)} characters; Nexus allows {DESCRIPTION_LIMIT}')
+    return text
+
+
 def prepare(args):
     target = targets()[args.product]
     for variable, expected in [('NEXUS_FILE_ID', target['file_id']), ('NEXUS_MOD_ID', target['mod_uid'])]:
@@ -167,13 +180,13 @@ def prepare(args):
         plan.update({'status': check_destination(target, plan['version']), 'file_id': target['file_id'],
                      'mod_uid': target['mod_uid'], 'nexus_url': f"https://www.nexusmods.com/{target['domain']}/mods/{target['page_id']}"})
         notes = section((ROOT / 'CHANGELOG.md').read_text(encoding='utf-8'), args.product, plan['version'])
-        plan.update(notes=notes, notes_plain=plain(notes), notes_bbcode=bbcode(notes))
+        plan.update(notes=notes, notes_plain=plain(notes), description=file_description(notes, plan['version']))
     directory.mkdir(parents=True, exist_ok=True)
     (directory / 'plan.json').write_text(json.dumps(plan, indent=2) + '\n', encoding='utf-8')
     result = {'status': plan['status']}
     if 'version' in plan:
         result.update({name: plan[name] for name in ('filename', 'version', 'file_id', 'mod_uid')})
-        result.update({'display_name': target['name'], 'description': plan['notes_bbcode']})
+        result.update({'display_name': target['name'], 'description': plan['description']})
     outputs(result)
     print(json.dumps(plan))
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):

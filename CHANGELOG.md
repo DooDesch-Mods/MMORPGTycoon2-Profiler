@@ -2,7 +2,7 @@
 
 ## 0.2.0
 
-Needs MT2 Mod Framework 0.7.0 or later.
+See what every mod costs per frame, and which mod is behind a stutter. Needs MT2 Mod Framework 0.7.0 or later.
 
 ### Added
 
