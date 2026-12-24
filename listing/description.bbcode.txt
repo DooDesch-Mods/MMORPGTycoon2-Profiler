@@ -6,33 +6,53 @@
 
 [img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Profiler/main/assets/brand/banner.png[/img]
 
-See where your game spends time. Record a short capture, inspect the most expensive measured sections, and export the results to compare changes.
+Your game stutters and you do not know which mod it is? [b]MT2 Profiler[/b] lists all your mods with the time they take per frame, while you play.
 
-[size=4][b]In the game[/b][/size]
+[img]https://raw.githubusercontent.com/DooDesch-Mods/MMORPGTycoon2-Profiler/main/assets/screenshots/live.png[/img]
+
+[size=4][b]Features[/b][/size]
 [list]
-[*]Open MT2 Profiler from the central Mods window.
-[*]Start and stop a capture with one button each.
-[*]Review measured native sections and self time per update.
-[*]Export the recording for Markdown and CSV reports.
-[/list]Captures stay on your computer. Recording stops automatically after 60 seconds or 4096 game updates. Drop counts and incomplete frames remain visible.
+[*]Every mod with its cost per frame, rated as fine, noticeable or heavy.
+[*]Your real frame rate, including the slowest 1 percent of frames.
+[*]The longest stutters, with the mod behind them if a mod was the cause.
+[*]Recordings of up to 10 minutes that keep running while the window is closed.
+[*]A readable report you can send to a mod author.
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*][url=https://www.nexusmods.com/mmorpgtycoon2/mods/25]MT2 Mod Framework[/url] 0.7.0 or later
+[*]MMORPG Tycoon 2 on Steam, game build 26719430, Windows x64
+[/list]
 
 [size=4][b]Installation[/b][/size]
+[list=1]
+[*]Install MT2 Mod Framework.
+[*]Install the Profiler ZIP with the [url=https://www.nexusmods.com/site/mods/2465]MMORPG Tycoon 2 Vortex Extension[/url], or copy the [font=Courier New]doodesch.profiler[/font] folder into the [font=Courier New]mods[/font] folder of your Framework profile.
+[*]Restart the game.
+[/list]
 
-Requires [b]MT2 Mod Framework 0.6.6 or later[/b] and MMORPG Tycoon 2 game build 26719430 on Steam (Windows x64).
+[size=4][b]How to use it[/b][/size]
+[list=1]
+[*]Load a world, open [b]Mods...[/b], select [b]MT2 Profiler[/b] and choose [b]Open[/b].
+[*]Read the sentence at the top. It says whether a mod slows the game down.
+[*]Click a mod to see what it spends its time on.
+[*]To test a longer scene, choose [b]Start recording[/b], close the window and play. Then open it again and choose [b]Stop recording[/b] and [b]Save report[/b].
+[/list]
+Reports stay on your computer, in [font=Courier New]data/doodesch.profiler/reports[/font] of your Framework profile.
 
-1. Install [url=https://www.nexusmods.com/mmorpgtycoon2/mods/25]MT2 Mod Framework[/url].
-2. Install the Profiler ZIP with the [url=https://www.nexusmods.com/site/mods/2465]MMORPG Tycoon 2 Vortex Extension[/url], or copy doodesch.profiler into your Framework profile's mods directory.
-3. Restart the game and open [b]Mods... > MT2 Profiler > Open[/b].
+[size=4][b]For mod authors[/b][/size]
+Your mod needs no extra code. The list goes down to the line of your Lua callback and to each API call. The [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Profiler#readme]README[/url] explains the numbers, typical causes and how to compare two versions of your mod.
 
-Choose [b]Start capture[/b], reproduce the scene you want to inspect, then choose [b]Stop capture[/b] and [b]Export capture[/b]. Recordings are stored under data/doodesch.profiler/captures in your Framework profile.
-
-[size=4][b]Reports and comparisons[/b][/size]
-The included optional Python report tool turns an exported recording into a readable summary and CSV tables. It can also compare an earlier capture. Instructions are in the [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Profiler#readme]README[/url].
-
-Use matching worlds, game speeds and workloads when comparing. Native mode measures wall time in instrumented sections. It does not sample arbitrary native stacks, measure rendered FPS, or provide thread CPU for the native event feed. The raw export is bounded; aggregate results and explicit drop counts are retained separately.
+[size=4][b]Good to know[/b][/size]
+[list]
+[*]Hooks that a native mod installs on its own do not appear until that mod marks them.
+[*]The Profiler takes some time per frame too, and lists itself.
+[*]Co-op has not been tested.
+[/list]
 
 [size=4][b]Updating or removing[/b][/size]
-Exit the game before changing this native plugin. Remove it with Vortex or remove only its own doodesch.profiler mod folder. Existing recordings remain in your profile.
+Exit the game first. Remove the mod with Vortex, or delete only its [font=Courier New]doodesch.profiler[/font] folder in [font=Courier New]mods[/font]. Saved reports stay in your profile. Version 0.2.0 has a new report format, so it cannot compare recordings from 0.1.0.
 
 [size=4][b]Credits and license[/b][/size]
 By DooDesch. [url=https://github.com/DooDesch-Mods/MMORPGTycoon2-Profiler/blob/main/LICENSE.md]Source access and personal changes are allowed; public redistribution requires permission[/url]. MT2 Mod Framework and nlohmann/json retain their MIT licenses. MMORPG Tycoon 2 is by VectorStorm; game artwork retains its respective rights.

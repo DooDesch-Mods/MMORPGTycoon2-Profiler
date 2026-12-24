@@ -1,9 +1,19 @@
 # MT2 Profiler
 
-Repository documentation, UI and development-facing text use English. This is a native mod for MT2 Mod Framework 0.1.5. Keep the profiler's publication-reserved license separate from the Framework's MIT terms.
+Native mod for MT2 Mod Framework. Documentation, UI and development text use English. Keep the Profiler's publication-reserved license separate from the Framework's MIT terms.
 
-Build against the matching Framework source and `adapters/mt2/sdk/native_services.h`. Run CTest for recorder/raw feed behavior and `python -m unittest discover -s tests -p "test_*.py"` for report conversion. `tools/package_mod.py` packages an allowlisted native mod; it must not include captured user data, game files or test profiles.
+- `include/meter.h`: turns the Framework event feed into frames, costs per mod, stutters and the report. No Windows or UI code, covered by `tests/meter_tests.cpp`.
+- `src/plugin.cpp`: capture control, the window and saving.
+- `tools/render_bars.py` draws `assets/bars`. The colors follow `rating()` in `meter.h`.
+- `tools/package_mod.py` packages an allowlist. It must not include reports, game files or test profiles.
 
-Native feed captures measure wall time in instrumented sections. They do not provide native stack sampling, native thread CPU or rendered FPS. Raw retention has a bounded prefix. Preserve drop counts, incomplete frames, original errors and export readback. Do not relabel fallback update intervals as native measurements. Do not claim full Multiplayer compatibility from bounded profiler tests.
+Build against the Framework source and its `adapters/mt2/sdk/native_services.h`. Run CTest and `python -m unittest discover -s tests -p "test_*.py"`.
 
-Native plugins require a game restart after replacement. Do not use unrelated processes or private saves for testing. Publication requires user authorization.
+Rules:
+
+- The feed reports wall time of measured calls. Do not present it as CPU time, GPU time or a stack sample.
+- A stutter names a mod only when that mod's time explains at least half of the extra time.
+- Frames with lost events stay visible as incomplete and never count toward mod averages.
+- The window layout is fixed after the first call of `ui.native`. Change text, visibility and image paths, not positions.
+- Native plugins need a game restart after replacement. Never test with a player's own profile or saves.
+- Publication requires user authorization.
