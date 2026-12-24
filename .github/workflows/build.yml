@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: DooDesch-Mods/MMORPGTycoon2-ModFramework
-          ref: v0.1.5
+          ref: v0.6.6
           path: framework
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -25,9 +25,9 @@ jobs:
         run: cmake -S profiler -B profiler/build -A x64 -DMT2FW_SOURCE="${{ github.workspace }}/framework" -DMT2FW_NATIVE_SERVICE_DIR="${{ github.workspace }}/framework/adapters/mt2/sdk"
       - name: Build
         run: cmake --build profiler/build --config Release --parallel
-      - name: Verify recorder and raw event feed
+      - name: Verify the meter
         run: ctest --test-dir profiler/build -C Release --output-on-failure
-      - name: Verify report conversion and comparison
+      - name: Verify report comparison and release tools
         working-directory: profiler
         run: python -m unittest discover -s tests -p "test_*.py"
       - name: Package native mod

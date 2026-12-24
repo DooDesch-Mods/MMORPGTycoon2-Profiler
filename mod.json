@@ -1,8 +1,8 @@
 {
   "id": "doodesch.profiler",
   "name": "MT2 Profiler",
-  "description": "Capture bounded frame wall and thread CPU intervals, inspect costs and export comparable reports.",
-  "version": "0.1.0",
+  "description": "Shows what every mod costs per frame, the real frame rate and what caused a stutter.",
+  "version": "0.2.0",
   "api_version": "1.0.0",
   "type": "native",
   "entry": "MT2Profiler.dll",

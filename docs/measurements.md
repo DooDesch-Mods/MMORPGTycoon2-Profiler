@@ -1,33 +1,44 @@
-# Understanding a capture
+# What is measured
 
-MT2 Profiler records local measurements. It does not change game speed, simulation rules, process priority or other running applications.
+## A frame
 
-## Native sections
+A frame runs from one displayed image to the next. Its length includes the game, all mods, the graphics driver and the wait for the display. The frame rate comes from these lengths. With VSync or a frame limit, a mod can use time without lowering the frame rate, because the game would have waited anyway.
 
-The experimental Framework service supplies named scopes around native updates and subscribed work. Each section retains its producer's mod ID. Inclusive time contains child sections; exclusive time, shown as self time, excludes them. Do not add overlapping inclusive rows together.
+## Mod costs
 
-Only instrumented work appears as its own section. The profiler cannot discover arbitrary native functions or reconstruct a call stack. A mod must provide instrumentation before its internal work can be attributed to named sections.
+The Framework marks the start and end of each call into a mod:
 
-Native mode reports wall time. Thread CPU is not supplied by this feed and is unavailable. Wall time alone cannot identify scheduler states, a blocking function or the cause of a delay. Update intervals are not rendered FPS.
+| In the list | Meaning |
+|---|---|
+| `update, main.lua:12` | An event callback. Lua mods show the file and line of the function. |
+| `API call objects.list` | The part of a callback spent in the Framework and the game for this call. |
+| `patch game.update my_patch` | A patch callback of the mod. |
+| `native frame begin`, `native frame end` | The frame callbacks of a native mod. |
+| any other name | A section that a native mod registered itself. |
 
-## Fallback measurements
+All values are wall time. Each row leaves out the time of the rows it called, so you can add up the rows of a mod. If code of mod A triggers code of mod B, that time counts for mod B.
 
-Without the experimental service, the compatible fallback measures the interval between successive Framework update callbacks. That interval includes game work, mod work, scheduling and measurement overhead. It is not the duration of the Framework callback itself.
+Work on other threads does not make the frame longer directly. The window leaves it out. The report lists it as "other thread".
 
-Fallback thread CPU comes from kernel and user time on the same game thread. Failures remain explicit. A present native service that fails identity or version validation is an error; it does not silently switch to another loader or fabricate samples.
+## What is missing
 
-## Bounds and incomplete data
+- Hooks that a native mod installs with `hook_install`. The mod can mark them with `section_register`, `scope_begin` and `scope_end` from `native_services.h`.
+- Work the game does later because of a mod, for example drawing 500 placed objects. It raises the frame time, but not the mod's row. Compare a recording with the mod against one without it.
+- Drawing the windows that a mod describes with `mt2.ui.native`.
+- CPU time and GPU time.
 
-One capture stops after 60 seconds or 4096 updates, at an update boundary. If the game stops delivering updates, it cannot acknowledge that boundary until updates resume.
+"Game update without mods" is the simulation step of the game. It includes hooks that are not marked.
 
-The recorder retains up to 256 tree nodes, 4096 frame interval values and a 2048-event raw prefix. Aggregates can continue after raw retention fills. Exported raw events may therefore cover less of the capture than the aggregate tables. Producer transport drops and export-retention drops are separate counters.
+## Stutters
 
-Sequence gaps, mismatched epochs and unbalanced scopes remain visible. Costs from an incomplete frame are excluded, and incomplete frames are counted separately. Later complete frames can still contribute. Intervals are retained between adjacent complete frames.
+A frame counts as a stutter when it takes more than 25 ms and more than twice the usual frame time. The Profiler names a mod only if that mod's own time explains at least half of the extra time. Otherwise it says that the stutter was not caused by measured mod code. The report keeps the 10 longest stutters.
 
-Exports have a 1 MiB ceiling. Writing happens on a worker after recording stops. Files are created once, never overwritten, and read back before success is shown. If export fails, the in-memory recording remains available and the original error is shown.
+## Cost of the Profiler
 
-## Compare like with like
+The Framework records only while the Profiler window is open or a recording runs. Otherwise each call into a mod costs one extra check. While it records, each measured call adds a small amount of time, so a mod with thousands of API calls per frame looks slightly more expensive than it is. The Profiler lists its own cost as `doodesch.profiler` and leaves it out of the sum of all mods.
 
-Keep the world, game and mod versions, game speed, player count and workload comparable. Other running programs can affect the result. Report comparisons describe changes; they do not establish their cause.
+If more events arrive than the Framework can store for one frame, that frame counts for the frame rate but not for mod costs. The report states the number of these frames.
 
-Record whether the world was paused. A paused update measurement does not establish the performance of active simulation, multiplayer transport under load, or a larger world.
+## Report files
+
+The JSON file has `schema` 2. It contains the frame times (average, p95, p99, worst), every mod with all its rows, and the stutters. Version 0.1.0 used a different format that `compare_reports.py` rejects.

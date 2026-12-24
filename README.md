@@ -4,74 +4,71 @@
 
 ![MT2 Profiler - See where the time goes](assets/brand/banner.png)
 
-See where your game spends time. Record a short capture, inspect the most expensive measured sections, and export the results to compare changes.
+See what every mod costs per frame while you play MMORPG Tycoon 2. The Profiler lists all your mods with their time per frame, shows your real frame rate and names the mod behind a stutter when a mod caused it.
 
-MT2 Profiler is a separate mod for [MT2 Mod Framework](https://github.com/DooDesch-Mods/MMORPGTycoon2-ModFramework). It opens from the central Mods window and records locally.
+If you write mods, you do not have to add anything to your code. The list goes down to the line of your Lua callback and to each API call.
 
 [Download on Nexus Mods](https://www.nexusmods.com/mmorpgtycoon2/mods/27) - [GitHub releases](https://github.com/DooDesch-Mods/MMORPGTycoon2-Profiler/releases)
 
-## What you can do
-
-- Start and stop captures in the game.
-- Inspect measured native sections and their self time per update.
-- Export JSON, then create readable reports and CSV files with the included report tool.
-- Compare captures to help investigate a mod or a performance change.
+![The live view with the cost of each mod](assets/screenshots/live.png)
 
 ## Install
 
-Requires Windows x64, the supported Steam build of MMORPG Tycoon 2, and MT2 Mod Framework 0.1.5 or later.
+You need Windows x64, the Steam version of MMORPG Tycoon 2 and [MT2 Mod Framework](https://www.nexusmods.com/mmorpgtycoon2/mods/25) 0.7.0 or later. With an older version the window tells you to update.
 
-1. Install the [Framework runtime](https://www.nexusmods.com/mmorpgtycoon2/mods/25).
-2. Install the Profiler ZIP with the [MMORPG Tycoon 2 Vortex Extension](https://www.nexusmods.com/site/mods/2465), or place its `doodesch.profiler` folder in your Framework profile's `mods` directory.
-3. Restart the game.
-4. Open **Mods...**, select **MT2 Profiler**, and choose **Open**.
+1. Install the Profiler ZIP with the [Vortex extension](https://www.nexusmods.com/site/mods/2465), or copy its `doodesch.profiler` folder into the `mods` folder of your Framework profile.
+2. Restart the game.
+3. Open **Mods...**, select **MT2 Profiler** and choose **Open**.
 
-For manual installation, use the profile you actually play. Keep the `mod.json` and `MT2Profiler.dll` files together inside `mods/doodesch.profiler`.
+## Check your mod
 
-## Make a capture
+1. Load a world and open the Profiler. The sentence at the top says whether a mod slows the game down.
+2. Click your mod in the list. You see what it spends its time on, for example `update, main.lua:12` or `API call objects.list`.
+3. Choose **Start recording**, close the window and play the scene you want to test. Recording stops by itself after 10 minutes.
+4. Open the window again, choose **Stop recording**, then **Save report**.
 
-Choose **Start capture**, play the scene you want to inspect, then choose **Stop capture**. Once the capture is complete, choose **Export capture**. The window confirms the file only after it has been written and read back.
+The report is a Markdown file and a JSON file in `data/doodesch.profiler/reports` of your Framework profile. The same numbers per mod are in `logs/framework.jsonl`.
 
-Captures are stored in your Framework profile under `data/doodesch.profiler/captures`. They stop automatically after 60 seconds or 4096 updates. Start and stop take effect at the next game update.
+## What the numbers mean
 
-Use the same world, game speed and workload when comparing captures. A paused-world capture is useful for inspecting update overhead; it does not represent a running simulation.
+A game that runs at 60 FPS has 16.7 ms for each frame. All mods share that time with the game.
 
-## Read the results
+| Per frame | Rating |
+|---|---|
+| below 0.5 ms | fine |
+| 0.5 to 2 ms | noticeable, worth a look if you run many mods |
+| 2 ms or more | heavy |
 
-With Python installed, run the optional report tool against an exported capture:
+**Worst frame** is the most time a mod took in a single frame. From about 8 ms you can see it as a stutter, even when the average is low.
+
+Typical causes and fixes:
+
+- Work in `update` runs every frame. Do it once per second, or only when an event reports a change.
+- `objects.list` gets more expensive with every object. Call it once and keep the result.
+- `mt2.log` writes to a file. Do not log in every frame.
+
+## Compare two versions of your mod
+
+Save a report before and after your change, in the same world and at the same game speed. With Python installed:
 
 ```powershell
-python tools/profiler_report.py --input capture.json --output report
+python tools/compare_reports.py before.json after.json
 ```
 
-Add `--compare previous-capture.json` to compare an earlier recording. Use a new output directory for each report. The tool preserves the input capture and creates a Markdown summary, CSV tables and a checksum receipt.
+## Limits
 
-Native recordings measure wall time in instrumented sections. Sections appear when the Framework or a mod provides them. This is not native stack sampling or a rendered FPS counter. Thread CPU is unavailable in the native event feed. The fallback mode measures intervals between update callbacks and reports thread CPU separately when available.
-
-The export retains a limited prefix of raw events. Aggregates continue after that prefix fills; drop counts and incomplete frames remain visible. See [measurement details](docs/measurements.md) before drawing conclusions from a report.
-
-![Completed native capture with a confirmed export](assets/screenshots/host-export.png)
-
-This real English capture shows eight instrumented Multiplayer development sections in a paused test world. The Multiplayer mod is not included in this release. The [acceptance record](docs/acceptance.json) states the tested scope and exact binary hashes.
-
-Before the first capture, the Ready view can show the fallback scope description. Starting a native capture refreshes it with the recorded sections.
-
-## Remove or update
-
-Exit the game before updating or removing this native plugin. Remove it through Vortex, or remove only `mods/doodesch.profiler`. Your existing captures remain in the profile's data directory.
+The Profiler measures the code that the Framework calls: events, UI, patches, API calls and native frame callbacks. Hooks that a native mod installs itself are missing until that mod marks them with a section. [What is measured](docs/measurements.md) has the details.
 
 ## Build
 
-Use Visual Studio 2022 C++, CMake and the matching [Framework source](https://github.com/DooDesch-Mods/MMORPGTycoon2-ModFramework). Point `MT2FW_SOURCE` at that checkout and `MT2FW_NATIVE_SERVICE_DIR` at its `adapters/mt2/sdk` directory:
+You need Visual Studio 2022 with C++, CMake and the [Framework source](https://github.com/DooDesch-Mods/MMORPGTycoon2-ModFramework).
 
 ```powershell
-cmake -S . -B build -DMT2FW_SOURCE=../MMORPGTycoon2-ModFramework -DMT2FW_NATIVE_SERVICE_DIR=../MMORPGTycoon2-ModFramework/adapters/mt2/sdk
+cmake -S . -B build -A x64 -DMT2FW_SOURCE=../MMORPGTycoon2-ModFramework -DMT2FW_NATIVE_SERVICE_DIR=../MMORPGTycoon2-ModFramework/adapters/mt2/sdk
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-The native MT2 services are experimental and versioned separately from the stable plugin ABI.
-
 ## License
 
-See the [MT2 Profiler License](LICENSE.md) for source access, personal changes and publication terms. Dependencies retain their own [licenses and notices](THIRD_PARTY_NOTICES.md).
+See the [MT2 Profiler License](LICENSE.md) for source access, personal changes and publication terms. Dependencies keep their own [licenses and notices](THIRD_PARTY_NOTICES.md).

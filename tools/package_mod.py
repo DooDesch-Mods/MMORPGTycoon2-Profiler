@@ -8,9 +8,16 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'mods/doodesch.profiler/'
 FILES = ('MT2Profiler.dll', 'mod.json', 'README.md', 'LICENSE.md',
-         'THIRD_PARTY_NOTICES.md', 'docs/measurements.md', 'tools/profiler_report.py',
+         'THIRD_PARTY_NOTICES.md', 'docs/measurements.md', 'tools/compare_reports.py',
          'licenses/MT2Framework-LICENSE', 'licenses/nlohmann-json-LICENSE.MIT',
-         'assets/brand/banner.png', 'assets/screenshots/host-export.png', 'docs/acceptance.json')
+         'assets/brand/banner.png', 'assets/screenshots/live.png',
+         *(f'assets/bar_{step:02d}.png' for step in range(21)))
+
+
+def source_of(name, binary):
+    if name == 'MT2Profiler.dll':
+        return binary
+    return ROOT / name.replace('assets/bar_', 'assets/bars/bar_')
 
 
 def verify_archive(path):
@@ -36,7 +43,7 @@ def main():
     parser.add_argument('--binary', type=Path, default=ROOT/'build/package/doodesch.profiler/Release/MT2Profiler.dll')
     args = parser.parse_args()
     version = json.loads((ROOT/'mod.json').read_text(encoding='utf-8'))['version']
-    sources = {name: args.binary if name == 'MT2Profiler.dll' else ROOT/name for name in FILES}
+    sources = {name: source_of(name, args.binary) for name in FILES}
     for name, source in sources.items():
         if not source.is_file():
             raise ValueError('Required Profiler input missing: ' + name)

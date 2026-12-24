@@ -9,6 +9,6 @@
     "file_variable": "NEXUS_PROFILER_FILE_ID",
     "mod_variable": "NEXUS_PROFILER_MOD_ID",
     "asset_pattern": "MT2Profiler-[0-9]*-windows-x64.zip",
-    "description": "In-game performance captures, measured section costs and report exports. Requires MT2 Mod Framework 0.1.5. Install with the MMORPG Tycoon 2 Vortex Extension or in your Framework profile, then restart the game."
+    "description": "Shows what every mod costs per frame, the real frame rate and what caused a stutter. Needs MT2 Mod Framework 0.7.0 or later. Install with the MMORPG Tycoon 2 Vortex Extension or in your Framework profile, then restart the game."
   }
 }
