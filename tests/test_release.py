@@ -25,6 +25,13 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn('MMORPGTycoon2-Profiler/main/assets/brand/icon.png',embed['thumbnail']['url'])
         self.assertEqual(embed['footer']['text'],'MMORPG Tycoon 2 - MMORPGTycoon2-Profiler')
 
+    def test_changelog_lead_fits_the_nexus_file_description(self):
+        version = json.loads((ROOT/'mod.json').read_text(encoding='utf-8'))['version']
+        notes = nexus_release.section((ROOT/'CHANGELOG.md').read_text(encoding='utf-8'), 'profiler', version)
+        self.assertIn('MT2 Mod Framework', nexus_release.file_description(notes, version))
+        with self.assertRaises(ValueError): nexus_release.file_description('x'*256, version)
+        with self.assertRaises(ValueError): nexus_release.file_description('### Added\n\n- Item', version)
+
     def test_package_refuses_extra_payload_and_wrong_plugin(self):
         scratch=ROOT/'artifacts/release-tests'
         scratch.mkdir(parents=True,exist_ok=True)
