@@ -20,6 +20,7 @@ Needs MT2 Mod Framework 0.7.0 or later.
 ### Removed
 
 - The fallback measurement for Framework versions without the profiling service.
+
 ## 0.1.0
 
 ### Added
