@@ -1,6 +1,6 @@
 # MT2 Profiler
 
-> 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/profiler](https://support.doodesch.de/profiler).
+> 🛟 **Need help or found a bug?** Get support at [support.doodesch.de/mmorpgtycoon2-profiler](https://support.doodesch.de/mmorpgtycoon2-profiler).
 
 ![MT2 Profiler - See where the time goes](assets/brand/banner.png)
 

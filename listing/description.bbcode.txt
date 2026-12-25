@@ -1,7 +1,7 @@
 [size=6][b]MT2 Profiler[/b][/size]
 Your game stutters and you do not know which mod it is? This mod lists all your mods with the time they take per frame, while you play.
 
-🛟 [b]Need help or found a bug?[/b] Get support at [url=https://support.doodesch.de/profiler]support.doodesch.de/profiler[/url].
+🛟 [b]Need help or found a bug?[/b] Get support at [url=https://support.doodesch.de/mmorpgtycoon2-profiler]support.doodesch.de/mmorpgtycoon2-profiler[/url].
 
 [url=https://mods.doodesch.de][img]https://mods.doodesch.de/img/badge.png[/img][/url]
 
