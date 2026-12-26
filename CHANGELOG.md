@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+The Profiler has its own icon in the new Mods window. Needs MT2 Mod Framework 0.7.0 or later.
+
+### Changed
+
+- The Mods window of MT2 Mod Framework 0.10.0 and newer shows a game icon for the Profiler.
+
 ## 0.2.0
 
 See what every mod costs per frame, and which mod is behind a stutter. Needs MT2 Mod Framework 0.7.0 or later.

@@ -3,7 +3,7 @@
   "name": "MT2 Profiler",
   "description": "Shows what every mod costs per frame, the real frame rate and what caused a stutter.",
   "icon": "icon-revive",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "api_version": "1.0.0",
   "type": "native",
   "entry": "MT2Profiler.dll",
