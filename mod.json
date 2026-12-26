@@ -2,6 +2,7 @@
   "id": "doodesch.profiler",
   "name": "MT2 Profiler",
   "description": "Shows what every mod costs per frame, the real frame rate and what caused a stutter.",
+  "icon": "icon-revive",
   "version": "0.2.0",
   "api_version": "1.0.0",
   "type": "native",
